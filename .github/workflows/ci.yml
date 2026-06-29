@@ -1,0 +1,44 @@
+# ============================================================
+# GitHub Actions CI/CD — 电商高频CPI计算系统
+# 触发条件: push / pull request 到 main 分支
+# ============================================================
+
+name: CPI 自动化测试
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: 安装依赖
+        run: |
+          pip install pandas numpy matplotlib pyyaml
+          pip install clickhouse-driver oss2
+
+      - name: 数据格式校验
+        run: python project_output/src/validate_data.py
+
+      - name: 单元测试 (拉氏指数算法)
+        run: python project_output/src/test_cpi.py
+
+      - name: 代码语法检查
+        run: |
+          python -m py_compile project_output/src/cpi_compute.py
+          python -m py_compile project_output/src/oss_upload.py
+          python -m py_compile project_output/src/run_cloud_cpi.py
+          python -m py_compile project_output/src/load_data.py
+          python -m py_compile project_output/src/setup_clickhouse.py
