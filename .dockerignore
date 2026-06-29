@@ -1,0 +1,6 @@
+clickhouse/data/
+clickhouse/logs/
+data_utf8/
+__pycache__/
+*.pyc
+.git/

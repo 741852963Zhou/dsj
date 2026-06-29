@@ -1,0 +1,25 @@
+<clickhouse>
+    <!-- 允许从容器外部连接 -->
+    <listen_host>0.0.0.0</listen_host>
+
+    <!-- 时区 -->
+    <timezone>Asia/Shanghai</timezone>
+
+    <!-- 默认压缩编码 -->
+    <compression>
+        <case>
+            <method>zstd</method>
+        </case>
+    </compression>
+
+    <!-- 查询日志 -->
+    <query_log>
+        <database>system</database>
+        <table>query_log</table>
+        <partition_by>toYYYYMM(event_date)</partition_by>
+        <flush_interval_milliseconds>7500</flush_interval_milliseconds>
+    </query_log>
+
+    <!-- 允许实验性函数 -->
+    <allow_experimental_analyzer>1</allow_experimental_analyzer>
+</clickhouse>

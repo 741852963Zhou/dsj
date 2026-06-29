@@ -1,0 +1,30 @@
+# ============================================================
+# 重要: 含真实阿里云密钥，绝对不能提交到 GitHub !!!
+# ============================================================
+config.yaml
+project_output/src/config.yaml
+
+# 大数据文件 (太大，不需要版本管理)
+data.zip
+data/
+data_utf8/
+
+# ClickHouse 本地Docker数据 & 日志
+clickhouse/data/
+clickhouse/logs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
